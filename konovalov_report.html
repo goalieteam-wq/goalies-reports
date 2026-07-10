@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Илья Коновалов · Ежедневный отчёт</title>
+<style>
+:root{--bg:#0A0A0F;--card:#13131A;--neon:#4DFF8A;--text:#E8E8F0;--muted:#8888A0;--border:rgba(77,255,138,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:15px;padding:16px;max-width:480px;margin:0 auto}
+h1{font-size:20px;font-weight:800;color:#fff;margin-bottom:4px}
+.sub{font-size:12px;color:var(--muted);margin-bottom:20px}
+.block{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+.block-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--neon);margin-bottom:12px}
+.q-label{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.q-value{font-size:16px;font-weight:800;color:#fff;text-align:center;min-width:40px}
+.scale{display:flex;gap:6px;flex-wrap:wrap}
+.scale-btn{flex:1;min-width:36px;padding:10px 4px;border:1.5px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.04);color:var(--muted);font-size:14px;font-weight:700;text-align:center;cursor:pointer;transition:all .15s}
+.scale-btn.active{border-color:var(--neon);background:rgba(77,255,138,.1);color:var(--neon)}
+.scale-btn:active{opacity:.7}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt-btn{padding:11px 14px;border:1.5px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.04);color:var(--text);font-size:14px;font-weight:600;text-align:left;cursor:pointer;transition:all .15s}
+.opt-btn.active{border-color:var(--neon);background:rgba(77,255,138,.1);color:#fff}
+textarea{width:100%;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:8px;color:var(--text);font-size:14px;padding:10px 12px;resize:none;font-family:inherit;margin-top:4px}
+textarea:focus{outline:none;border-color:var(--neon)}
+.date-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.date-label{font-size:13px;color:var(--muted)}
+.date-val{font-size:14px;font-weight:700;color:#fff}
+.send-btn{width:100%;padding:16px;background:var(--neon);color:#000;font-size:16px;font-weight:800;border:none;border-radius:12px;cursor:pointer;margin-top:8px;letter-spacing:.02em}
+.send-btn:active{opacity:.8}
+.send-btn:disabled{background:#333;color:#666;cursor:not-allowed}
+.status{text-align:center;font-size:14px;padding:12px;border-radius:10px;margin-top:10px;display:none}
+.status.ok{background:rgba(77,255,138,.1);color:var(--neon);border:1px solid var(--border);display:block}
+.status.err{background:rgba(255,100,100,.1);color:#FF8A8A;border:1px solid rgba(255,100,100,.2);display:block}
+</style>
+</head>
+<body>
+
+<h1>Илья Коновалов · #70</h1>
+<div class="sub">Ежедневный отчёт тренеру</div>
+
+<div class="date-row">
+  <span class="date-label">Дата</span>
+  <span class="date-val" id="dateVal"></span>
+</div>
+
+<!-- СОН -->
+<div class="block">
+  <div class="block-title">Сон</div>
+  <div class="options" id="sleep">
+    <button class="opt-btn" onclick="select('sleep',this,'Меньше 6ч — плохо')">😴 Меньше 6ч — плохо</button>
+    <button class="opt-btn" onclick="select('sleep',this,'6–7ч — нормально')">😐 6–7ч — нормально</button>
+    <button class="opt-btn" onclick="select('sleep',this,'7–8ч — хорошо')">🙂 7–8ч — хорошо</button>
+    <button class="opt-btn" onclick="select('sleep',this,'Больше 8ч — отлично')">😊 Больше 8ч — отлично</button>
+  </div>
+</div>
+
+<!-- САМОЧУВСТВИЕ -->
+<div class="block">
+  <div class="block-title">Общее самочувствие</div>
+  <div class="q-label">1 — очень плохо · 10 — отлично</div>
+  <div class="scale" id="feeling">
+    <button class="scale-btn" onclick="select('feeling',this,'1')">1</button>
+    <button class="scale-btn" onclick="select('feeling',this,'2')">2</button>
+    <button class="scale-btn" onclick="select('feeling',this,'3')">3</button>
+    <button class="scale-btn" onclick="select('feeling',this,'4')">4</button>
+    <button class="scale-btn" onclick="select('feeling',this,'5')">5</button>
+    <button class="scale-btn" onclick="select('feeling',this,'6')">6</button>
+    <button class="scale-btn" onclick="select('feeling',this,'7')">7</button>
+    <button class="scale-btn" onclick="select('feeling',this,'8')">8</button>
+    <button class="scale-btn" onclick="select('feeling',this,'9')">9</button>
+    <button class="scale-btn" onclick="select('feeling',this,'10')">10</button>
+  </div>
+</div>
+
+<!-- ПАХОВАЯ ЗОНА -->
+<div class="block">
+  <div class="block-title">Паховая зона / Приводящие</div>
+  <div class="q-label">0 — ничего · 3 — сильный дискомфорт</div>
+  <div class="scale" id="groin">
+    <button class="scale-btn" onclick="select('groin',this,'0 — ничего')">0</button>
+    <button class="scale-btn" onclick="select('groin',this,'1 — лёгкий тонус')">1</button>
+    <button class="scale-btn" onclick="select('groin',this,'2 — заметный дискомфорт')">2</button>
+    <button class="scale-btn" onclick="select('groin',this,'3 — сильный дискомфорт')">3</button>
+  </div>
+</div>
+
+<!-- КРЕПАТУРА -->
+<div class="block">
+  <div class="block-title">Крепатура</div>
+  <div class="options" id="soreness">
+    <button class="opt-btn" onclick="select('soreness',this,'Нет')">✅ Нет</button>
+    <button class="opt-btn" onclick="select('soreness',this,'Лёгкая — не мешает')">🟡 Лёгкая — не мешает</button>
+    <button class="opt-btn" onclick="select('soreness',this,'Умеренная — чувствуется')">🟠 Умеренная — чувствуется</button>
+    <button class="opt-btn" onclick="select('soreness',this,'Сильная — мешает двигаться')">🔴 Сильная — мешает двигаться</button>
+  </div>
+</div>
+
+<!-- МОТИВАЦИЯ -->
+<div class="block">
+  <div class="block-title">Мотивация и готовность</div>
+  <div class="options" id="motivation">
+    <button class="opt-btn" onclick="select('motivation',this,'Не хочу — нет сил')">😞 Не хочу — нет сил</button>
+    <button class="opt-btn" onclick="select('motivation',this,'Так себе')">😐 Так себе</button>
+    <button class="opt-btn" onclick="select('motivation',this,'Готов')">🙂 Готов</button>
+    <button class="opt-btn" onclick="select('motivation',this,'Заряжен — хочу работать')">🔥 Заряжен — хочу работать</button>
+  </div>
+</div>
+
+<!-- ЗАМЕТКИ -->
+<div class="block">
+  <div class="block-title">Заметки (по желанию)</div>
+  <textarea id="notes" rows="3" placeholder="Где болит, что беспокоит, вопросы тренеру..."></textarea>
+</div>
+
+<button class="send-btn" id="sendBtn" onclick="sendReport()">Отправить тренеру</button>
+<div class="status" id="status"></div>
+
+<script>
+const TOKEN = '8999016505:AAHNpkjI6LAXz1J_EW3i0ovhcjRvDaKWzBU';
+const CHAT_ID = '397981252';
+
+const answers = {sleep:'',feeling:'',groin:'',soreness:'',motivation:''};
+
+// Дата
+const d = new Date();
+document.getElementById('dateVal').textContent = 
+  d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+
+function select(field, btn, val) {
+  answers[field] = val;
+  document.querySelectorAll('#'+field+' .scale-btn, #'+field+' .opt-btn')
+    .forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+async function sendReport() {
+  // Проверяем что всё заполнено
+  const missing = Object.entries(answers).filter(([k,v])=>!v).map(([k])=>k);
+  if (missing.length > 0) {
+    document.getElementById('status').className = 'status err';
+    document.getElementById('status').textContent = 'Заполни все поля перед отправкой';
+    return;
+  }
+
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  btn.textContent = 'Отправляем...';
+
+  const notes = document.getElementById('notes').value.trim();
+  const dateStr = document.getElementById('dateVal').textContent;
+
+  const msg = `📋 *Илья Коновалов · #70*
+📅 ${dateStr}
+
+😴 *Сон:* ${answers.sleep}
+❤️ *Самочувствие:* ${answers.feeling}/10
+🦵 *Паховая зона:* ${answers.groin}
+💪 *Крепатура:* ${answers.soreness}
+🔥 *Мотивация:* ${answers.motivation}${notes ? '\n\n📝 *Заметки:* ' + notes : ''}`;
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({chat_id: CHAT_ID, text: msg, parse_mode: 'Markdown'})
+    });
+    const data = await res.json();
+    if (data.ok) {
+      document.getElementById('status').className = 'status ok';
+      document.getElementById('status').textContent = '✅ Отчёт отправлен тренеру!';
+      btn.textContent = '✅ Отправлено';
+    } else {
+      throw new Error(data.description);
+    }
+  } catch(e) {
+    document.getElementById('status').className = 'status err';
+    document.getElementById('status').textContent = '❌ Ошибка отправки. Попробуй ещё раз.';
+    btn.disabled = false;
+    btn.textContent = 'Отправить тренеру';
+  }
+}
+</script>
+</body>
+</html>
