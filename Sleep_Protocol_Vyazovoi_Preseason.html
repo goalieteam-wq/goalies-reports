@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Сон — Вязовой">
+<link rel="apple-touch-icon" href="sleep_icon_180.png">
+<title>Семён Вязовой · Протокол сна</title>
+<style>
+:root{--bg:#0A0A0F;--card:#13131A;--neon:#4DFF8A;--text:#E8E8F0;--muted:#8888A0;--border:rgba(77,255,138,.15);--warn:#ff9d39}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:15px;padding:16px;max-width:480px;margin:0 auto}
+h1{font-size:22px;font-weight:800;color:#fff;margin-bottom:2px;text-align:center;letter-spacing:.3px}
+.h1-accent{color:var(--neon)}
+.sub{font-size:12px;color:var(--muted);margin-bottom:6px;text-align:center}
+.badge{display:block;text-align:center;font-size:11px;color:var(--neon);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:20px}
+.intro{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px;font-size:13.5px;color:var(--muted)}
+.intro strong{color:var(--neon)}
+
+.accordion-item{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.accordion-header{padding:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;-webkit-tap-highlight-color:transparent}
+.accordion-header h2{font-size:15px;margin:0;color:var(--text);font-weight:700}
+.accordion-header .icon{color:var(--neon);font-size:18px;transition:transform .25s ease;min-width:20px;text-align:center}
+.accordion-item.open .icon{transform:rotate(45deg)}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 14px}
+.accordion-item.open .accordion-body{padding:0 14px 16px 14px}
+.accordion-body p{font-size:14px;color:var(--muted);margin:8px 0;line-height:1.5}
+.accordion-body ul,.accordion-body ol{margin:8px 0;padding-left:20px;font-size:14px;color:var(--text);line-height:1.5}
+.accordion-body li{margin-bottom:6px}
+.accordion-body strong{color:var(--neon)}
+
+.subblock{background:rgba(255,255,255,.04);border-left:3px solid var(--neon);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:13.5px}
+.subblock-title{color:var(--neon);font-weight:800;font-size:11px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
+
+.breath-step{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);border-radius:8px;padding:12px;margin:10px 0}
+.breath-step-num{display:inline-block;background:var(--neon);color:#000;width:22px;height:22px;border-radius:50%;text-align:center;line-height:22px;font-size:12px;font-weight:800;margin-right:8px}
+.breath-step-title{color:#fff;font-weight:700;font-size:14px}
+.breath-count{color:var(--neon);font-family:monospace;font-size:14px;letter-spacing:.5px;margin:8px 0 6px 30px}
+
+.checklist{list-style:none;padding-left:0}
+.checklist li{display:flex;align-items:flex-start;padding:6px 0;font-size:13.5px;color:var(--text)}
+.checklist li::before{content:"☐";color:var(--neon);margin-right:8px;font-size:16px;flex-shrink:0}
+
+.footer-note{text-align:center;color:var(--muted);font-size:11.5px;padding:16px 10px 4px 10px}
+</style>
+</head>
+<body>
+
+<h1>Семён Вязовой <span class="h1-accent">· #35</span></h1>
+<div class="sub">Протокол сна — межсезонье</div>
+<div class="badge">Базовая настройка перед сезоном</div>
+
+<div class="intro">
+  Сейчас нет игровой нагрузки вечером, поэтому цель не "бороться с бессонницей", а <strong>наработать навыки и стабильный ритм заранее</strong> — чтобы в сезон они уже работали автоматически, без необходимости учиться в моменте стресса.
+</div>
+
+<!-- 1. ДЫХАНИЕ КАК НАВЫК -->
+<div class="accordion-item">
+  <div class="accordion-header" onclick="toggleItem(this)">
+    <h2>🫁 Дыхание — наработка навыка</h2>
+    <span class="icon">+</span>
+  </div>
+  <div class="accordion-body">
+    <p>Задача сейчас — не снять острое возбуждение (его пока нет), а довести технику до автоматизма, чтобы в сезон не тратить время на "вспоминание как делать".</p>
+
+    <div class="subblock">
+      <div class="subblock-title">Когда делать</div>
+      <p style="margin:4px 0;">Каждый вечер, за <strong>20–30 минут до сна</strong>, в тихом месте, без телефона рядом. Сесть или лечь, глаза закрыты. 4–5 раз в неделю минимум — цель именно регулярность, а не идеальное исполнение с первого раза.</p>
+    </div>
+
+    <div class="breath-step">
+      <span class="breath-step-num">1</span><span class="breath-step-title">Физиологический вздох</span>
+      <div class="breath-count">2 вдоха носом подряд → 1 длинный выдох ртом</div>
+      <p style="margin-left:30px;"><strong>Техника пошагово:</strong></p>
+      <ol style="margin-left:14px;">
+        <li>Вдох носом — полный, до заполнения лёгких</li>
+        <li>Сразу, без паузы — второй короткий довдох носом "доверху", ещё немного воздуха</li>
+        <li>Затем медленный, полный выдох ртом — расслабленно, не форсируя, примерно в 2 раза дольше, чем оба вдоха вместе</li>
+      </ol>
+      <p style="margin-left:30px;">Повторить <strong>5–8 циклов</strong>. Это самый быстрый способ снизить возбуждение из всех известных техник — в сезон именно эту делать сразу после игры, ещё в раздевалке или машине.</p>
+    </div>
+
+    <div class="breath-step">
+      <span class="breath-step-num">2</span><span class="breath-step-title">Удлинённый выдох (основной блок)</span>
+      <div class="breath-count">Вдох носом 4 сек → выдох ртом/носом 8 сек</div>
+      <p style="margin-left:30px;"><strong>Техника пошагово:</strong></p>
+      <ol style="margin-left:14px;">
+        <li>Лечь на спину, одна рука на животе</li>
+        <li>Дышать только животом — рука должна подниматься на вдохе, грудь остаётся почти неподвижной</li>
+        <li>Вдох через нос на счёт 4</li>
+        <li>Выдох медленно (через нос или чуть приоткрытый рот) на счёт 8, без напряжения</li>
+      </ol>
+      <p style="margin-left:30px;">Выполнять <strong>10 минут</strong> подряд. Если 4/8 сложно держать стабильно — начать с 4/6 и постепенно удлинять выдох по мере привыкания. Именно удлинённый выдох переключает нервную систему в спокойный режим.</p>
+    </div>
+
+    <p><strong>Цель на август:</strong> к началу сезона это должно ощущаться естественно, а не как новая задача.</p>
+  </div>
+</div>
+
+<!-- 2. РЕЖИМ И СВЕТ -->
+<div class="accordion-item">
+  <div class="accordion-header" onclick="toggleItem(this)">
+    <h2>☀️ Режим и утренний свет</h2>
+    <span class="icon">+</span>
+  </div>
+  <div class="accordion-body">
+    <div class="subblock">
+      <div class="subblock-title">Почему сейчас</div>
+      <p style="margin:4px 0;">Стабильный циркадный ритм закладывается легче без вечерних игр, сдвигающих время сна. Сейчас — лучшее время закрепить якоря ритма.</p>
+    </div>
+    <ul>
+      <li><strong>Постоянное время подъёма</strong> — каждый день, включая выходные, ±30 минут</li>
+      <li><strong>Яркий свет сразу после подъёма</strong> — улица/окно, 10-15 минут, это стабилизирует ритм и облегчит будущие вечерние сдвиги в сезон</li>
+      <li><strong>Постоянное время отбоя</strong> — насколько возможно при текущем графике тренировок</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 3. РЕКОМЕНДАЦИЯ: ИНСТРУМЕНТЫ -->
+<div class="accordion-item">
+  <div class="accordion-header" onclick="toggleItem(this)">
+    <h2>🧪 Рекомендую попробовать заранее</h2>
+    <span class="icon">+</span>
+  </div>
+  <div class="accordion-body">
+    <p>Это не обязательный пункт, а моя рекомендация — если решишь использовать мелатонин или синие блокаторы в сезон, лучше протестировать реакцию организма именно сейчас, пока нет давления перед важной игрой.</p>
+    <ul>
+      <li><strong>Мелатонин</strong> — советую попробовать на нескольких тренировочных днях, согласовав дозу и препарат совместно. У кого-то бывает сонливость на следующий день от завышенной дозы — лучше узнать это сейчас, а не перед игрой</li>
+      <li><strong>Синие блокаторы</strong> (очки) — рекомендую начать носить вечером уже сейчас, чтобы привыкнуть и не забывать про них в сезон, когда будет не до этого. Подробно что это и зачем, можешь почитать в интернете.</li>
+    </ul>
+    <p>Полный протокол с игровой хронологией, питанием под вечерние матчи и т.д. — вводим ближе к старту сезона.</p>
+  </div>
+</div>
+
+<!-- 4. ПИТАНИЕ ВЕЧЕРОМ -->
+<div class="accordion-item">
+  <div class="accordion-header" onclick="toggleItem(this)">
+    <h2>🍽 Питание вечером — привычка на будущее</h2>
+    <span class="icon">+</span>
+  </div>
+  <div class="accordion-body">
+    <p>Сейчас нет игр, поэтому острой необходимости в специальном питании нет. Но привычки, заложенные сейчас, работают в сезон автоматически — поэтому стоит начать держать их уже в августе.</p>
+
+    <div class="subblock">
+      <div class="subblock-title">Кофеин</div>
+      <p style="margin:4px 0;">Исключить после <strong>14:00–15:00</strong> — даже в обычные тренировочные дни. Период полувыведения кофеина ~5-6 часов, поэтому чашка кофе в 16:00 всё ещё активна в 22:00.</p>
+    </div>
+
+    <div class="subblock">
+      <div class="subblock-title">Ужин</div>
+      <p style="margin:4px 0;">Обычный полноценный приём пищи, без ограничений — но избегать очень тяжёлого/жирного/жареного в последние 2-3 часа перед сном, это мешает засыпанию.</p>
+    </div>
+
+    <div class="subblock">
+      <div class="subblock-title">Если голоден перед сном (за 30-60 мин)</div>
+      <p style="margin:4px 0;">Небольшой перекус с углеводами и лёгким белком — способствует выработке серотонина/мелатонина:</p>
+      <ul style="margin:6px 0;">
+        <li>Стакан тёплого молока или кефира</li>
+        <li>Творог с бананом</li>
+        <li>Небольшая порция овсянки</li>
+      </ul>
+    </div>
+
+    <p>Полная версия питания под вечерние игры (восстановительный приём сразу после матча) — в основном протоколе, вводится с началом сезона.</p>
+  </div>
+</div>
+
+<!-- 5. BASELINE -->
+<div class="accordion-item">
+  <div class="accordion-header" onclick="toggleItem(this)">
+    <h2>📊 Baseline — точка отсчёта</h2>
+    <span class="icon">+</span>
+  </div>
+  <div class="accordion-body">
+    <p>Сейчас сон без проблем — это ценная точка отсчёта. Данные за август дадут "норму" конкретно для тебя, с которой можно будет сравнивать сезонные показатели.</p>
+    <div class="subblock">
+      <div class="subblock-title">Что фиксировать через wellness-бот</div>
+      <ul style="margin:6px 0;">
+        <li>Время отбоя</li>
+        <li>Примерное время засыпания</li>
+        <li>Время подъёма</li>
+        <li>Качество сна 1-10</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ЧЕК-ЛИСТ -->
+<div class="accordion-item">
+  <div class="accordion-header" onclick="toggleItem(this)">
+    <h2>✅ Чек-лист на межсезонье</h2>
+    <span class="icon">+</span>
+  </div>
+  <div class="accordion-body">
+    <ul class="checklist">
+      <li>Дыхательная практика каждый вечер за 20-30 мин до сна (физио-вздох + удлинённый выдох)</li>
+      <li>Стабильное время подъёма каждый день</li>
+      <li>Яркий свет утром сразу после подъёма</li>
+      <li>Кофеин — стоп после 14:00-15:00</li>
+      <li>Если пробуешь мелатонин/очки — тестируй сейчас, не в сезон</li>
+      <li>Baseline данные по сну — заполняются в боте ежедневно</li>
+    </ul>
+  </div>
+</div>
+
+<div class="footer-note">Полная версия с игровым протоколом вводится ближе к стартовым матчам сезона.</div>
+
+<script>
+function toggleItem(header) {
+  const item = header.parentElement;
+  const body = item.querySelector('.accordion-body');
+  const isOpen = item.classList.contains('open');
+
+  document.querySelectorAll('.accordion-item.open').forEach(el => {
+    if (el !== item) {
+      el.classList.remove('open');
+      el.querySelector('.accordion-body').style.maxHeight = null;
+    }
+  });
+
+  if (isOpen) {
+    item.classList.remove('open');
+    body.style.maxHeight = null;
+  } else {
+    item.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 40 + "px";
+  }
+}
+</script>
+
+</body>
+</html>
