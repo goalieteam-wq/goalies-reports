@@ -44,14 +44,61 @@ textarea:focus{outline:none;border-color:var(--neon)}
   <span class="date-val" id="dateVal"></span>
 </div>
 
-<!-- СОН -->
+<!-- СОН: ОБЩАЯ ОЦЕНКА -->
 <div class="block">
-  <div class="block-title">Сон</div>
+  <div class="block-title">Сон — сколько спал</div>
   <div class="options" id="sleep">
     <button class="opt-btn" onclick="select('sleep',this,'Меньше 6ч — плохо')">😴 Меньше 6ч — плохо</button>
     <button class="opt-btn" onclick="select('sleep',this,'6–7ч — нормально')">😐 6–7ч — нормально</button>
     <button class="opt-btn" onclick="select('sleep',this,'7–8ч — хорошо')">🙂 7–8ч — хорошо</button>
     <button class="opt-btn" onclick="select('sleep',this,'Больше 8ч — отлично')">😊 Больше 8ч — отлично</button>
+  </div>
+</div>
+
+<!-- ВРЕМЯ ОТБОЯ -->
+<div class="block">
+  <div class="block-title">Время отбоя (лёг в кровать)</div>
+  <div class="options" id="bedtime">
+    <button class="opt-btn" onclick="select('bedtime',this,'До 23:00')">До 23:00</button>
+    <button class="opt-btn" onclick="select('bedtime',this,'23:00–00:00')">23:00–00:00</button>
+    <button class="opt-btn" onclick="select('bedtime',this,'00:00–01:00')">00:00–01:00</button>
+    <button class="opt-btn" onclick="select('bedtime',this,'01:00–02:00')">01:00–02:00</button>
+    <button class="opt-btn" onclick="select('bedtime',this,'После 02:00')">После 02:00</button>
+  </div>
+</div>
+
+<!-- ВРЕМЯ ЗАСЫПАНИЯ -->
+<div class="block">
+  <div class="block-title">Через сколько заснул</div>
+  <div class="options" id="sleep_onset">
+    <button class="opt-btn" onclick="select('sleep_onset',this,'Быстро — до 15 мин')">Быстро — до 15 мин</button>
+    <button class="opt-btn" onclick="select('sleep_onset',this,'15–30 мин')">15–30 мин</button>
+    <button class="opt-btn" onclick="select('sleep_onset',this,'30–60 мин')">30–60 мин</button>
+    <button class="opt-btn" onclick="select('sleep_onset',this,'1–2 часа')">1–2 часа</button>
+    <button class="opt-btn" onclick="select('sleep_onset',this,'Больше 2 часов')">Больше 2 часов</button>
+  </div>
+</div>
+
+<!-- ВРЕМЯ ПОДЪЁМА -->
+<div class="block">
+  <div class="block-title">Время подъёма</div>
+  <div class="options" id="wake_time">
+    <button class="opt-btn" onclick="select('wake_time',this,'До 08:00')">До 08:00</button>
+    <button class="opt-btn" onclick="select('wake_time',this,'08:00–09:00')">08:00–09:00</button>
+    <button class="opt-btn" onclick="select('wake_time',this,'09:00–10:00')">09:00–10:00</button>
+    <button class="opt-btn" onclick="select('wake_time',this,'10:00–11:00')">10:00–11:00</button>
+    <button class="opt-btn" onclick="select('wake_time',this,'После 11:00')">После 11:00</button>
+  </div>
+</div>
+
+<!-- НОЧНЫЕ ПРОБУЖДЕНИЯ -->
+<div class="block">
+  <div class="block-title">Просыпался ночью</div>
+  <div class="options" id="awakenings">
+    <button class="opt-btn" onclick="select('awakenings',this,'Нет')">Нет</button>
+    <button class="opt-btn" onclick="select('awakenings',this,'1 раз')">1 раз</button>
+    <button class="opt-btn" onclick="select('awakenings',this,'2 раза')">2 раза</button>
+    <button class="opt-btn" onclick="select('awakenings',this,'3+ раза')">3+ раза</button>
   </div>
 </div>
 
@@ -73,15 +120,22 @@ textarea:focus{outline:none;border-color:var(--neon)}
   </div>
 </div>
 
-<!-- ПАХОВАЯ ЗОНА -->
+<!-- ПАХОВАЯ ЗОНА: теперь 0-10 -->
 <div class="block">
   <div class="block-title">Паховая зона / Приводящие</div>
-  <div class="q-label">0 — ничего · 3 — сильный дискомфорт</div>
+  <div class="q-label">0 — ничего не беспокоит · 10 — сильная боль</div>
   <div class="scale" id="groin">
-    <button class="scale-btn" onclick="select('groin',this,'0 — ничего')">0</button>
-    <button class="scale-btn" onclick="select('groin',this,'1 — лёгкий тонус')">1</button>
-    <button class="scale-btn" onclick="select('groin',this,'2 — заметный дискомфорт')">2</button>
-    <button class="scale-btn" onclick="select('groin',this,'3 — сильный дискомфорт')">3</button>
+    <button class="scale-btn" onclick="select('groin',this,'0')">0</button>
+    <button class="scale-btn" onclick="select('groin',this,'1')">1</button>
+    <button class="scale-btn" onclick="select('groin',this,'2')">2</button>
+    <button class="scale-btn" onclick="select('groin',this,'3')">3</button>
+    <button class="scale-btn" onclick="select('groin',this,'4')">4</button>
+    <button class="scale-btn" onclick="select('groin',this,'5')">5</button>
+    <button class="scale-btn" onclick="select('groin',this,'6')">6</button>
+    <button class="scale-btn" onclick="select('groin',this,'7')">7</button>
+    <button class="scale-btn" onclick="select('groin',this,'8')">8</button>
+    <button class="scale-btn" onclick="select('groin',this,'9')">9</button>
+    <button class="scale-btn" onclick="select('groin',this,'10')">10</button>
   </div>
 </div>
 
@@ -120,7 +174,7 @@ textarea:focus{outline:none;border-color:var(--neon)}
 const TOKEN = '8999016505:AAHNpkjI6LAXz1J_EW3i0ovhcjRvDaKWzBU';
 const CHAT_ID = '397981252';
 
-const answers = {sleep:'',feeling:'',groin:'',soreness:'',motivation:''};
+const answers = {sleep:'',bedtime:'',sleep_onset:'',wake_time:'',awakenings:'',feeling:'',groin:'',soreness:'',motivation:''};
 
 // Дата
 const d = new Date();
@@ -154,8 +208,12 @@ async function sendReport() {
 📅 ${dateStr}
 
 😴 *Сон:* ${answers.sleep}
+🛏 *Отбой:* ${answers.bedtime}
+⏱ *Засыпал:* ${answers.sleep_onset}
+⏰ *Подъём:* ${answers.wake_time}
+🌙 *Пробуждения ночью:* ${answers.awakenings}
 ❤️ *Самочувствие:* ${answers.feeling}/10
-🦵 *Паховая зона:* ${answers.groin}
+🦵 *Паховая зона:* ${answers.groin}/10
 💪 *Крепатура:* ${answers.soreness}
 🔥 *Мотивация:* ${answers.motivation}${notes ? '\n\n📝 *Заметки:* ' + notes : ''}`;
 
